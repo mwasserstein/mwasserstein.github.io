@@ -349,6 +349,11 @@
   </footer>
 
   <!-- ── Scripts ────────────────────────────────────────── -->
+  <!-- GoatCounter analytics (tab views counted manually in showPage) -->
+  <script>window.goatcounter = { no_onload: true };</script>
+  <script id="goatcounter-script" data-goatcounter="https://mwasserstein.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+
   <script>
     // Navbar shadow
     const navbar = document.getElementById('navbar');
@@ -364,6 +369,13 @@
       navMobile.classList.toggle('open');
     });
 
+    // Record a GoatCounter pageview (waits for count.js if it hasn't loaded yet)
+    function trackView(path) {
+      const go = () => window.goatcounter.count({ path: path });
+      if (window.goatcounter && window.goatcounter.count) go();
+      else document.getElementById('goatcounter-script').addEventListener('load', go);
+    }
+
     // Page switching
     function showPage(name) {
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
@@ -378,6 +390,7 @@
       });
       // Update URL hash without jumping
       history.replaceState(null, '', name === 'hero' ? '/' : '#' + name);
+      trackView(name === 'hero' ? '/' : '/#' + name);
     }
 
     // Wire up all data-page links
@@ -401,6 +414,7 @@
     // Handle direct URL hash on load
     const hash = window.location.hash.replace('#', '');
     if (hash) showPage(hash);
+    else trackView('/');
   </script>
 
 </body>
